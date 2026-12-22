@@ -1,0 +1,23 @@
+SAVE IT — Version 3 (PWA)
+===========================
+
+Files:
+- index.html: the application
+- manifest.webmanifest: installable app metadata
+- sw.js: offline cache/service worker
+- icons/: app icons
+
+PHONE-ONLY PUBLISHING (GitHub Pages):
+1. Sign in to https://github.com in your phone browser (create a free account if needed).
+2. Create a new public repository named save-it-app.
+3. Upload the contents of this ZIP to the repository root. Upload index.html, manifest.webmanifest, sw.js, and the icons folder (with both PNG files). Do not upload the ZIP itself as the only file.
+4. In the repository, open Settings → Pages.
+5. Under Build and deployment, choose Deploy from a branch; select main and /(root), then Save.
+6. Wait for GitHub Pages to publish. Your app address will look like:
+   https://YOUR-USERNAME.github.io/save-it-app/
+7. Open that address in Chrome on Android. Use Chrome menu → Add to Home screen / Install app.
+
+Notes:
+- The app uses browser localStorage for savings data. Keep using the same installed app/browser profile.
+- Do not clear Chrome site data. This prototype does not yet have cloud backup or account sync.
+- Test with small sample deposits first. This is a prototype, not a bank account or payment service.

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1725">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>SAVE IT | 365-Day Savings Challenge</title>
+<style>
+:root{--bg:#081321;--surface:#101f30;--surface2:#16283b;--surface3:#1c3046;--line:#294057;--text:#f4f7fb;--muted:#9eafc1;--mint:#78e2bd;--mint2:#b1f2d9;--gold:#f2c879;--red:#ff9eaa;--shadow:0 16px 40px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#19334b 0%,#0b1725 48%,#07111d 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}main{width:min(100%,760px);margin:auto;padding:22px 16px 52px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#a0f0d1,#4ebd9a);color:#092219;display:grid;place-items:center;font-weight:950;font-size:19px;box-shadow:0 7px 20px #4ebd9a33}.brandname{font-weight:850;letter-spacing:2px;font-size:16px}.brandtag{font-size:10px;color:var(--muted);letter-spacing:1.2px}.version{border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:99px;font-size:11px}
+h1{font-size:clamp(27px,7vw,37px);letter-spacing:-1.3px;line-height:1.1;margin:0 0 7px}.intro{color:var(--muted);font-size:13px;margin-bottom:19px}
+.hero{border:1px solid #31516a;background:linear-gradient(135deg,#173a43 0%,#153146 52%,#182b42 100%);border-radius:22px;padding:20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #b1f2d91c;border-radius:50%;right:-76px;top:-93px;box-shadow:0 0 0 23px #b1f2d90a,0 0 0 48px #b1f2d906}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#b6d7d5;font-weight:750}.heroamount{font-size:clamp(33px,9vw,45px);font-weight:850;letter-spacing:-1.7px;margin:4px 0 2px}.heroamount span{font-size:15px;letter-spacing:0;color:#b6d7d5;font-weight:600}.heronote{font-size:12px;color:#b6c9d2}.progressline{height:7px;background:#ffffff1c;border-radius:30px;overflow:hidden;margin:17px 0 8px}.progressbar{height:100%;width:0;background:linear-gradient(90deg,#7ce3bd,#c1f4dd);border-radius:30px;transition:width .25s}.progressmeta{display:flex;justify-content:space-between;color:#c1d4d9;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}.stat{background:rgba(16,31,48,.92);border:1px solid var(--line);border-radius:16px;padding:13px 14px}.statlabel{color:var(--muted);font-size:11px}.statvalue{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-top:3px}.staticon{float:right;color:var(--mint);font-size:16px}
+.panel{background:rgba(16,31,48,.96);border:1px solid var(--line);border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 8px 25px #00000012}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.panel h2{font-size:15px;margin:0;font-weight:760}.step{font-size:10px;color:var(--mint);background:#78e2bd14;border:1px solid #78e2bd30;border-radius:7px;padding:4px 7px;letter-spacing:.5px}
+.pickbox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:14px;background:linear-gradient(120deg,#1a3045,#172a3d);border:1px solid #30475d;margin-bottom:12px}.pickcaption{font-size:11px;color:var(--muted)}.picknumber{font-size:32px;font-weight:850;letter-spacing:-1px;color:var(--gold);line-height:1.2}.pickstatus{font-size:10px;color:var(--muted);text-align:right}
+.actions{display:flex;gap:8px}.btn{border:0;border-radius:12px;padding:12px 15px;font-size:13px;font-weight:780;transition:transform .12s,filter .12s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#9af0d0,#62d3aa);color:#092319;box-shadow:0 7px 17px #65d5ad25}.secondary{background:#24394f;color:#e9f1f7;border:1px solid #36516a}.full{width:100%}
+.field{display:block;margin:10px 0 12px}.field span{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.inputwrap{display:flex;align-items:center;background:#0b1928;border:1px solid #30465c;border-radius:12px;padding:0 12px}.inputwrap:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px #78e2bd12}.currency{color:var(--muted);font-weight:700}.inputwrap input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:13px 9px;font-size:16px}.hint{font-size:11px;color:var(--muted);line-height:1.55;margin:10px 0 0}.message{display:none;margin-top:11px;padding:11px 12px;border:1px solid #34735e;background:#103328;color:#c5f6e1;border-radius:11px;font-size:12px}.message.error{border-color:#70414b;background:#351e29;color:#ffd0d7}
+.gridhead{display:flex;align-items:center;justify-content:space-between;gap:8px}.gridtools{display:flex;gap:8px;align-items:center;margin:12px 0}.gridtools input{min-width:0;width:100%;background:#0b1928;border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--text);outline:0;font-size:12px}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:9px 0 12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#30445b}.dot.done{background:#55c99d}.dot.sel{background:var(--gold)}.numbergrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.num{border:1px solid #2b4056;border-radius:8px;background:#1b2d42;color:#d8e3ee;padding:8px 0;font-size:11px;font-weight:650}.num.done{background:#174b40;border-color:#26735d;color:#baf3dc}.num.selected{outline:2px solid var(--gold);outline-offset:1px;color:var(--gold)}.num:disabled{cursor:default;opacity:1}.historyitem{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #263b50;font-size:12px}.historyitem:first-child{border-top:0}.historymain{font-weight:750;color:var(--mint2)}.historydetail{font-size:10px;color:var(--muted);margin-top:3px}.historyright{text-align:right;white-space:nowrap;color:#d9e4ed}.empty{font-size:12px;color:var(--muted);padding:8px 0}.reset{background:transparent;border:1px solid #66414b;color:#ffb8c2;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:700}.foot{text-align:center;color:#71869a;font-size:10px;margin-top:23px}
+@media(min-width:560px){main{padding-top:28px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.numbergrid{grid-template-columns:repeat(10,minmax(0,1fr))}.num{font-size:12px;padding:9px 0}.panel{padding:19px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="brandmark">S</div><div><div class="brandname">SAVE IT</div><div class="brandtag">365-DAY SAVINGS CHALLENGE</div></div></div><div style="display:flex;align-items:center;gap:7px"><button id="installBtn" class="version" style="background:transparent;color:var(--mint);border-color:#39705e;display:none">INSTALL APP</button><div class="version">VERSION 03</div></div></header>
+<h1>Build your savings,<br>one number at a time.</h1><div class="intro">A flexible challenge. Your pace. Your progress.</div>
+<section class="hero"><div class="eyebrow">Your challenge goal</div><div class="heroamount">Rs. 66,795 <span>total</span></div><div class="heronote">Complete all 365 saving targets from Rs. 1 to Rs. 365.</div><div class="progressline"><div class="progressbar" id="bar"></div></div><div class="progressmeta"><span id="progressText">0 of 365 targets completed</span><strong id="percent">0%</strong></div></section>
+<div class="stats">
+<div class="stat"><span class="staticon">↗</span><div class="statlabel">Total deposited</div><div class="statvalue" id="total">Rs. 0</div></div>
+<div class="stat"><span class="staticon">✓</span><div class="statlabel">Targets completed</div><div class="statvalue" id="completed">0 / 365</div></div>
+<div class="stat"><span class="staticon">◎</span><div class="statlabel">Target value remaining</div><div class="statvalue" id="remaining">Rs. 66,795</div></div>
+<div class="stat"><span class="staticon">＋</span><div class="statlabel">Bonus savings</div><div class="statvalue" id="bonus">Rs. 0</div></div>
+</div>
+<section class="panel"><div class="panelhead"><h2>Choose your saving target</h2><span class="step">STEP 01</span></div>
+<div class="pickbox"><div><div class="pickcaption">Selected target</div><div class="picknumber" id="picked">—</div></div><div class="pickstatus" id="pickStatus">No target selected</div></div>
+<div class="actions"><button class="btn primary" id="randomBtn" style="flex:1">↻ Pick random target</button><button class="btn secondary" id="clearBtn">Clear</button></div>
+<p class="hint">The picker only selects numbers that are still available.</p></section>
+<section class="panel"><div class="panelhead"><h2>Record your deposit</h2><span class="step">STEP 02</span></div>
+<label class="field"><span>Actual amount deposited</span><div class="inputwrap"><span class="currency">Rs.</span><input id="deposit" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter amount"></div></label>
+<button class="btn primary full" id="saveBtn">Confirm deposit</button><div class="message" id="message" role="status"></div>
+<p class="hint">Example: target Rs. 267 + deposit Rs. 280 = Rs. 13 extra. If target 13 is still available, it is completed too. If it is already completed, the Rs. 13 is recorded as bonus savings.</p></section>
+<section class="panel"><div class="gridhead"><h2>Your 365-day board</h2><span class="step" id="boardCount">0 COMPLETED</span></div>
+<div class="gridtools"><input id="search" type="search" inputmode="numeric" placeholder="Find a number (1–365)"></div>
+<div class="legend"><span><i class="dot done"></i>Completed</span><span><i class="dot"></i>Available</span><span><i class="dot sel"></i>Selected</span></div><div class="numbergrid" id="grid"></div></section>
+<section class="panel"><div class="panelhead"><h2>Deposit history</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="reset" id="exportBtn" style="border-color:#39705e;color:#a9f0d2">BACKUP</button><button class="reset" id="importBtn" style="border-color:#36516a;color:#c9d8e8">RESTORE</button><button class="reset" id="resetBtn">RESET</button></div></div><input id="importFile" type="file" accept="application/json,.json" style="display:none"><div id="history"><div class="empty">Your deposits will appear here.</div></div><p class="hint">Progress is stored in this browser on this device. Clearing browser data or switching browsers may remove it. Keep a separate record of real deposits.</p></section>
+<div class="foot">SAVE IT · A personal savings challenge</div>
+</main>
+<script>
+const KEY='save-it-prototype-v1',GOAL=66795;let state={done:[],totalSaved:0,bonus:0,history:[]},selected=null;
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.done))state={...state,...old}}catch(e){}
+const money=n=>'Rs. '+Number(n).toLocaleString('en-IN'),doneSet=()=>new Set(state.done);
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function render(){
+ const count=state.done.length,pct=count/365*100,doneValue=state.done.reduce((a,b)=>a+b,0);
+ document.getElementById('total').textContent=money(state.totalSaved);document.getElementById('completed').textContent=count+' / 365';document.getElementById('remaining').textContent=money(Math.max(0,GOAL-doneValue));document.getElementById('bonus').textContent=money(state.bonus);
+ document.getElementById('percent').textContent=pct.toFixed(1)+'%';document.getElementById('bar').style.width=pct+'%';document.getElementById('progressText').textContent=count+' of 365 targets completed';document.getElementById('boardCount').textContent=count+' COMPLETED';
+ document.getElementById('picked').textContent=selected===null?'—':money(selected);document.getElementById('pickStatus').textContent=selected===null?'No target selected':'Ready to save';
+ const grid=document.getElementById('grid'),term=document.getElementById('search').value.trim();grid.innerHTML='';const ds=doneSet();
+ for(let n=1;n<=365;n++){if(term&&!String(n).includes(term))continue;const b=document.createElement('button');b.className='num'+(ds.has(n)?' done':'')+(selected===n?' selected':'');b.textContent=n;b.disabled=ds.has(n);b.title=ds.has(n)?'Completed':'Select Rs. '+n;b.onclick=()=>{selected=n;hideMessage();render()};grid.appendChild(b)}
+ const hist=document.getElementById('history');hist.innerHTML='';
+ if(!state.history.length){hist.innerHTML='<div class="empty">Your deposits will appear here.</div>'}
+ else state.history.slice().reverse().forEach(h=>{const item=document.createElement('div');item.className='historyitem';const left=document.createElement('div'),right=document.createElement('div');left.innerHTML='<div class="historymain">'+money(h.deposit)+' deposited</div><div class="historydetail">Completed: '+h.completed.map(x=>'#'+x).join(', ')+(h.bonus?' · Bonus '+money(h.bonus):'')+'</div>';right.className='historyright';right.textContent=h.date;item.append(left,right);hist.append(item)})
+}
+function hideMessage(){const m=document.getElementById('message');m.style.display='none';m.className='message'}
+function show(msg,error=false){const m=document.getElementById('message');m.textContent=msg;m.className='message'+(error?' error':'');m.style.display='block'}
+document.getElementById('randomBtn').onclick=()=>{const ds=doneSet(),a=[];for(let n=1;n<=365;n++)if(!ds.has(n))a.push(n);if(!a.length){show('All 365 targets are complete. Congratulations!');return}selected=a[Math.floor(Math.random()*a.length)];hideMessage();render()};
+document.getElementById('clearBtn').onclick=()=>{selected=null;hideMessage();render()};
+document.getElementById('search').addEventListener('input',()=>{const grid=document.getElementById('grid'),term=document.getElementById('search').value.trim();render()});
+document.getElementById('saveBtn').onclick=()=>{
+ if(selected===null){show('Select a saving target first.',true);return}
+ const deposit=Number(document.getElementById('deposit').value);
+ if(!Number.isSafeInteger(deposit)||deposit<=0){show('Enter a whole-number deposit greater than zero.',true);return}
+ if(deposit<selected){show('Your deposit is below the selected target of '+money(selected)+'. This version requires at least the target amount.',true);return}
+ const ds=doneSet(),completed=[selected],extra=deposit-selected;
+ if(extra>0&&!ds.has(extra)&&extra<=365&&extra!==selected)completed.push(extra);
+ const bonus=deposit-completed.reduce((a,b)=>a+b,0);
+ completed.forEach(n=>state.done.push(n));state.totalSaved+=deposit;state.bonus+=bonus;
+ state.history.push({deposit,completed,bonus,date:new Date().toLocaleString()});persist();selected=null;document.getElementById('deposit').value='';hideMessage();
+ show('Deposit recorded. Completed '+completed.map(n=>'Rs. '+n).join(' and ')+(bonus?' · '+money(bonus)+' added to bonus savings.':''));render();
+};
+document.getElementById('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='SAVE_IT_backup.json';a.click();URL.revokeObjectURL(url);
+ show('Backup file downloaded. Keep it somewhere safe.');
+};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data||!Array.isArray(data.done)||!Array.isArray(data.history)||!Number.isFinite(data.totalSaved)||!Number.isFinite(data.bonus))throw new Error('Invalid backup');
+  if(data.done.some(n=>!Number.isInteger(n)||n<1||n>365)||new Set(data.done).size!==data.done.length)throw new Error('Invalid targets');
+  if(!confirm('Restore this SAVE IT backup? Current data in this app will be replaced.'))return;
+  state=data;selected=null;persist();render();show('Backup restored successfully.');
+ }catch(err){show('Could not restore this file. Please choose a valid SAVE IT backup.',true)}
+ e.target.value='';
+};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Permanently clear all SAVE IT data saved in this browser?')){state={done:[],totalSaved:0,bonus:0,history:[]};selected=null;persist();document.getElementById('deposit').value='';hideMessage();render()}};
+render();
+
+let installPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault(); installPrompt=e; installBtn.style.display='block';
+});
+installBtn.addEventListener('click',async()=>{
+ if(!installPrompt)return;
+ installPrompt.prompt();
+ await installPrompt.userChoice;
+ installPrompt=null; installBtn.style.display='none';
+});
+window.addEventListener('appinstalled',()=>{
+ installBtn.style.display='none';
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script></body></html>
